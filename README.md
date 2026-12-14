@@ -1,16 +1,26 @@
-# React + Vite
+# My Movies 🎬
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+אפליקציה לניהול רשימת סרטים. אפשר להוסיף ולמחוק סרטים, לסמן לייק, לשנות דירוג ולחפש סרט לפי שם.
 
-Currently, two official plugins are available:
+## שאלות הבנה
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 1. עץ הקומפוננטות
 
-## React Compiler
+```
+App
+└── MoviesApp
+    ├── MovieList
+    │   └── MovieCard
+    └── AddMovieForm
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 2. באיזו קומפוננטה נמצאת פונקציית המחיקה? למה?
 
-## Expanding the ESLint configuration
+ב-MoviesApp, כי שם נמצא ה-state של הסרטים.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 3. מה קורה מלחיצה על מחיקה ועד שהסרט נעלם?
+
+לוחצים על 🗑️ ב-MovieCard, והכפתור מפעיל את onRemove.
+זה מריץ את handleRemove שב-MoviesApp.
+הפונקציה יוצרת עם filter מערך בלי הסרט הזה ומעדכנת עם setMovies.
+המסך מתעדכן והסרט נעלם.
