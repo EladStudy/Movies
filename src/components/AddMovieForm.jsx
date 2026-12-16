@@ -22,7 +22,7 @@ function AddMovieForm({ onAdd }) {
     const newMovie = {
       id: Date.now(),
       title: title.trim(),
-      year: Number(year), // המרה מטקסט למספר
+      year: Number(year),
       genre: genre.trim(),
       rate: Math.round(Number(rate) * 10) / 10,
       liked: false,
